@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.card {
+  max-width: 380px;
+  padding: 28px;
+  border-radius: 16px;
+  background: #1e293b;
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.35);
+  text-align: center;
+}
+
+h1 { font-size: 22px; margin: 0 0 8px; }
+p { color: #94a3b8; font-size: 14px; }
+
+button {
+  margin-top: 12px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #38bdf8;
+  color: #082f49;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background: #7dd3fc; }
+
+.out { font-variant-numeric: tabular-nums; font-weight: 700; color: #38bdf8; }
+</style>
+</head>
+<body>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Future Checklist ✨</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f5e6ff, #ffe5ed, #e1f4ff);
+    min-height: 100vh;
+    padding: 35px 15px;
+    color: #49375c;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: rgba(255,255,255,0.85);
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(100,60,120,0.15);
+}
+
+h1 {
+    text-align: center;
+    color: #9b59b6;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #987b9f;
+    margin-bottom: 30px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.progress-bar {
+    height: 15px;
+    background: #eee0f5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #c084fc, #f472b6, #fbbf24);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.goal {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    margin: 12px 0;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 2px solid transparent;
+}
+
+.goal:hover {
+    transform: translateY(-3px);
+    border-color: #d8b4fe;
+}
+
+.goal:nth-child(1) { background: #fce7f3; }
+.goal:nth-child(2) { background: #e0f2fe; }
+.goal:nth-child(3) { background: #fef3c7; }
+.goal:nth-child(4) { background: #ede9fe; }
+.goal:nth-child(5) { background: #dcfce7; }
+.goal:nth-child(6) { background: #ffedd5; }
+.goal:nth-child(7) { background: #fce7f3; }
+.goal:nth-child(8) { background: #e0f2fe; }
+.goal:nth-child(9) { background: #fef3c7; }
+.goal:nth-child(10) { background: #ede9fe; }
+.goal:nth-child(11) { background: #dcfce7; }
+
+.goal input {
+    width: 21px;
+    height: 21px;
+    accent-color: #a855f7;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.goal span {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.goal.completed span {
+    text-decoration: line-through;
+    opacity: 0.55;
+}
+
+.message {
+    text-align: center;
+    margin-top: 25px;
+    padding: 18px;
+    background: #f3e8ff;
+    border-radius: 15px;
+    color: #9333ea;
+    font-weight: bold;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #a17cae;
+    font-style: italic;
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 22px 15px;
+    }
+    h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✨ MY FUTURE CHECKLIST ✨</h1>
+    <p class="subtitle">Dream it. Work for it. Achieve it. 💗</p>
+
+    <div class="progress-info">
+        <span>My Progress</span>
+        <span id="count">0 / 11</span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div id="checklist"></div>
+
+    <div class="message" id="message">
+        Every big dream starts with one small step! 🌸
+    </div>
+
+    <div class="footer">
+        One day, everything on this list will be my reality. ❤️
+    </div>
+
+</div>
+
+<script>
+
+const goals = [
+    "🎓 Pass 12th with First Class Distinction",
+    "🏆 Get into a good college with scholarship",
+    "🌟 Participate in all competitions and win",
+    "🎓 Pass college with First Class Distinction",
+    "💼 Get into a good job",
+    "💰 Get a good salary package",
+    "🏡 Own my dream home",
+    "🚗 Buy my dream car",
+    "📺 TV and AC bedroom",
+    "🎓 Keerthi's College",
+    "💛 Purchase gold"
+];
+
+const checklist = document.getElementById("checklist");
+
+let completed = JSON.parse(
+    localStorage.getItem("futureGoals")
+) || [];
+
+goals.forEach((goal, index) => {
+
+    const label = document.createElement("label");
+    label.className = "goal";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = completed.includes(index);
+
+    const span = document.createElement("span");
+    span.textContent = goal;
+
+    if (checkbox.checked) {
+        label.classList.add("completed");
+    }
+
+    checkbox.addEventListener("change", () => {
+
+        if (checkbox.checked) {
+            if (!completed.includes(index)) {
+                completed.push(index);
+            }
+        } else {
+            completed = completed.filter(i => i !== index);
+        }
+
+        label.classList.toggle("completed", checkbox.checked);
+
+        localStorage.setItem(
+            "futureGoals",
+            JSON.stringify(completed)
+        );
+
+        updateProgress();
+    });
+
+    label.appendChild(checkbox);
+    label.appendChild(span);
+    checklist.appendChild(label);
+});
+
+function updateProgress() {
+
+    const total = goals.length;
+    const done = completed.length;
+    const percentage = (done / total) * 100;
+
+    document.getElementById("count").textContent =
+        `${done} / ${total}`;
+
+    document.getElementById("progress").style.width =
+        percentage + "%";
+
+    const message = document.getElementById("message");
+
+    if (done === total) {
+        message.textContent =
+            "🎉 YOU DID IT! ALL YOUR DREAMS ACHIEVED! ❤️";
+    } else if (done >= 8) {
+        message.textContent =
+            "🌟 You're almost there! Keep going!";
+    } else if (done >= 4) {
+        message.textContent =
+            "💪 Amazing progress! Your future is getting brighter!";
+    } else if (done >= 1) {
+        message.textContent =
+            "🌸 Great start! One step closer to your dreams!";
+    } else {
+        message.textContent =
+            "Every big dream starts with one small step! 🌸";
+    }
+}
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
+
+<script>
+/* Built with the Periscale live playground: https://periscale.ai */
+</script>
+<script>
+let clicks = 0;
+const out = document.getElementById("out");
+
+document.getElementById("go").addEventListener("click", () => {
+  clicks += 1;
+  out.textContent = clicks + (clicks === 1 ? " click" : " clicks");
+  console.log("Clicked", { clicks });
+});
+</script>
+</body>
+</html>
